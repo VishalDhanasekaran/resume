@@ -18,10 +18,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Setup Typst
-        uses: typst-community/setup-typst@v3
+        uses: typst-community/setup-typst@v5
 
       - name: Install Font Awesome
         run: sudo apt-get update && sudo apt-get install -y fonts-font-awesome
@@ -30,7 +30,7 @@ jobs:
         run: typst compile src/main.typ src/main.pdf
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Prepare Pages deployment
         run: |
@@ -45,7 +45,7 @@ jobs:
           EOF
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with: 
           path: _site
 
@@ -53,7 +53,7 @@ jobs:
         run: echo "RELEASE_TAG=$(date -u +'%Y-%m-%dT%H%M%S')" >> $GITHUB_ENV
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           files: src/main.pdf
@@ -68,4 +68,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
